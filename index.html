@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Imbi ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- AUDIO -->
+
+<audio id="bgMusic" loop>
+    <source src="assets/music/romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUTE BUTTON -->
+
+<button id="muteBtn">
+🔊
+</button>
+
+<!-- ========================= -->
+<!-- SCENE 1 : GIFT BOX -->
+<!-- ========================= -->
+
+<section id="giftScene" class="scene active">
+
+<div class="gift-container">
+
+<div class="gift-box" onclick="openGift()">
+🎁
+</div>
+
+<h1>
+Ada sesuatu untuk Imbi ❤️
+</h1>
+
+<p>
+Klik kadonya ya sayang
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCENE 2 : FLOWER TRANSITION -->
+<!-- ========================= -->
+
+<section id="flowerScene" class="scene">
+
+<div class="flower-transition">
+
+<h1>
+🌸
+</h1>
+
+<p>
+Sebentar ya sayang...
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCENE 3 : PIN LOCK -->
+<!-- ========================= -->
+
+<section id="pinScene" class="scene">
+
+<div class="pin-container">
+
+<h2>
+Hayo kodenya apa ya 😋
+</h2>
+
+<input
+type="password"
+maxlength="6"
+id="pinInput"
+placeholder="******">
+
+<button onclick="checkPin()">
+Masuk
+</button>
+
+<p id="pinMessage"></p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCENE 4 : LOADING -->
+<!-- ========================= -->
+
+<section id="loadingScene" class="scene">
+
+<div class="loading-box">
+
+<h1>
+Membuka Memori DnA...
+</h1>
+
+<div class="loader"></div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCENE 5 : ORBIT -->
+<!-- ========================= -->
+
+<section id="orbitScene" class="scene">
+
+<div class="orbit-wrapper">
+
+<!-- INTI -->
+
+<div class="heart-core">
+
+<p class="memory-label">
+
+Memori DnA
+
+</p>
+
+<h2>
+
+Kenangan Dewa n Imbi
+
+</h2>
+
+<p>
+
+Pencet setiap kenangan nya satu persatu ya sayang ❤️
+
+</p>
+
+</div>
+
+<!-- ORBIT ITEMS -->
+
+<div
+class="orbit-item photo1"
+onclick="showMemory(1)">
+📸
+</div>
+
+<div
+class="orbit-item photo2"
+onclick="showMemory(2)">
+📸
+</div>
+
+<div
+class="orbit-item photo3"
+onclick="showMemory(3)">
+📸
+</div>
+
+<div
+class="orbit-item photo4"
+onclick="showMemory(4)">
+📸
+</div>
+
+<div
+class="orbit-item photo5"
+onclick="showMemory(5)">
+📸
+</div>
+
+<div
+class="orbit-item letter"
+onclick="showLetter()">
+💌
+</div>
+
+<div
+class="orbit-item song"
+onclick="showSong()">
+🎵
+</div>
+
+<div
+id="bouquetLock"
+class="orbit-item bouquet locked"
+onclick="showBouquet()">
+🔒🌸
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCENE 6 : BOUQUET -->
+<!-- ========================= -->
+
+<section id="bouquetScene" class="scene">
+
+<div class="bouquet-container">
+
+<div class="bouquet-image">
+💐
+</div>
+
+<h1>
+
+Thank You For Staying
+
+</h1>
+
+<p>
+
+Terimakasih karena tetap ada sayang ❤️
+
+</p>
+
+<button onclick="showScene('endingScene')">
+
+Lanjut
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCENE 7 : ENDING -->
+<!-- ========================= -->
+
+<section id="endingScene" class="scene">
+
+<div class="ending-container">
+
+<h1>
+
+Dari
+
+</h1>
+
+<h2>
+
+Dewa
+
+</h2>
+
+<h1>
+
+Untuk
+
+</h1>
+
+<h2>
+
+Imbi ❤️
+
+</h2>
+
+<p>
+
+Terima kasih sudah menjadi bagian dari kenangan ini.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PHOTO MODAL -->
+<!-- ========================= -->
+
+<div id="photoModal" class="modal">
+
+<div class="modal-content">
+
+<span
+class="close"
+onclick="closeModal('photoModal')">
+✖
+</span>
+
+<img
+id="memoryImage"
+src="">
+
+<p id="memoryText"></p>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- LETTER MODAL -->
+<!-- ========================= -->
+
+<div id="letterModal" class="modal">
+
+<div class="modal-content">
+
+<span
+class="close"
+onclick="closeModal('letterModal')">
+✖
+</span>
+
+<h2>
+
+Untuk Imbi ❤️
+
+</h2>
+
+<div class="letter-content">
+
+<p>
+
+Halo sayang kamu jangan ngambek ya sama aku?wkwkwkwk capek tauu kalo kamu ngambek, ngambek nya jangan lama lama ya.
+
+</p>
+
+<p>
+
+Maapin aku ya kadang kadang aku bikin kamu cemburu + ngambek mulu wkwkwkwk.
+
+</p>
+
+<p>
+
+Aku pasti bakal kangen banget sama kamu seng disono.
+
+</p>
+
+<p>
+
+PASTI aku bakal keinget kamu terus yang semangatin aku selama ini.
+
+</p>
+
+<p>
+
+Kamu juga disana sehat sehat yaa.
+
+</p>
+
+<p>
+
+Jangann makan mie, seblak, ceker muluu nanti kamu sakit.
+
+</p>
+
+<p>
+
+Kalau sakit aku susah jenguknyaa wkwkwkwk.
+
+</p>
+
+<p>
+
+Udah deh seng aku gatau mau ngetik apalagi hwhe.
+
+</p>
+
+<p>
+
+Udah aku ungkapin di WA kemarinn.
+
+</p>
+
+<p>
+
+See u enjoy yaa seng ❤️
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- SONG MODAL -->
+<!-- ========================= -->
+
+<div id="songModal" class="modal">
+
+<div class="modal-content">
+
+<span
+class="close"
+onclick="closeModal('songModal')">
+✖
+</span>
+
+<h2>
+
+AKAD - PAYUNG TEDUH
+
+</h2>
+
+<p>
+
+Ini lagu kebangsaan kitaa ya seng ❤️
+
+</p>
+
+<p>
+
+Pas aku bawain lagu ini pasti keinget kamu muluu wkwkwkwk
+
+</p>
+
+<a
+href="https://open.spotify.com"
+target="_blank">
+
+Buka Spotify
+
+</a>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
